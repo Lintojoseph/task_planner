@@ -1,0 +1,268 @@
+
+.month-view-task-planner {
+  font-family: Arial, sans-serif;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.layout-container {
+  display: flex;
+  gap: 30px;
+}
+
+.sidebar {
+  width: 280px;
+  padding: 20px;
+  background-color: #7e91a4;
+  border-radius: 8px;
+  height: fit-content;
+  position: sticky;
+  top: 20px;
+}
+
+.calendar-area {
+  flex: 1;
+}
+
+.search-container {
+  margin-bottom: 20px;
+}
+
+.header {
+  padding: 0 0 15px 0;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #dccccc;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-weight: bold;
+  border-bottom: 1px solid #804b4b;
+  padding: 5px 0;
+  margin-bottom: 5px;
+}
+
+.weekday {
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0;
+  margin-bottom: 20px;
+}
+
+.day {
+  min-height: 100px;
+  border: 1px solid #ddd;
+  padding: 0;
+  position: relative;
+  background-color: #f6f2f2;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.day.today {
+  background-color: #bed9e4;
+}
+
+.day-number {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.day-tasks {
+   flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0; 
+  min-height: 1px;
+}
+.task-container {
+ position: relative;
+  height: 40%;
+  margin: 0; 
+}
+
+.task {
+  padding: 4px 6px;
+  margin: 2px 0;
+  border-radius: 0;
+  font-size: 13px;
+  cursor: move;
+  position: relative;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  height: 100%;
+  display: flex;
+  align-items: center;
+
+
+// .task.to-do {
+//   background-color: #ffdddd;
+//   border-left: 3px solid #ff9999;
+// }
+
+// .task.in-progress {
+//   background-color: #ffffcc;
+//   border-left: 3px solid #ffcc00;
+// }
+
+// .task.review {
+//   background-color: #ddddff;
+//   border-left: 3px solid #9999ff;
+// }
+
+// .task.completed {
+//   background-color: #ddffdd;
+//   border-left: 3px solid #99ff99;
+// }
+
+// .task.dragging {
+//   opacity: 0.5;
+// }
+
+// .task-handle {
+//   position: absolute;
+//   top: 0;
+//   bottom: 0;
+//   // width: 5px;
+// }
+// .task-name {
+//   pointer-events: none; 
+// }
+// .handle-right:hover {
+//   background: rgba(0,0,0,0.1);
+// }
+ &.to-do {
+    background-color: #ffdddd;
+    border-left: 3px solid #ff9999;
+  }
+
+  &.in-progress {
+    background-color: #ffffcc;
+    border-left: 3px solid #ffcc00;
+  }
+
+  &.review {
+    background-color: #ddddff;
+    border-left: 3px solid #9999ff;
+  }
+
+  &.completed {
+    background-color: #ddffdd;
+    border-left: 3px solid #99ff99;
+  }
+}
+
+.dragging {
+  opacity: 0.5;
+}
+
+.task-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  pointer-events: none; /* Allow clicks to pass through to task content */
+}
+
+.handle-left, .handle-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: auto; /* Re-enable pointer events for handles */
+}
+
+.handle-left {
+  left: 0;
+  width: 5px;
+  cursor: w-resize;
+}
+
+.handle-right {
+  right: 0;
+  width: 8px;
+  cursor: e-resize;
+}
+
+.task-name {
+  pointer-events: none;
+  display: inline-block;
+  max-width: calc(100% - 10px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.handle-right:hover {
+  background: rgba(0,0,0,0.1);
+}
+
+.handle-left {
+  left: 0;
+    width: 5px;
+  cursor: w-resize;
+}
+
+.handle-right {
+  right: 0;
+  width: 8px;
+  cursor: e-resize;
+}
+
+.drop-over {
+  background-color: #f0f0f0 !important;
+}
+
+.filters-panel {
+  background-color: transparent;
+  padding: 0;
+}
+
+.filter-section {
+  margin-bottom: 20px;
+}
+
+.filter-section h5 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.form-check {
+  margin-bottom: 8px;
+}
+
+.form-check-label {
+  font-size: 14px;
+}
+
+@media (max-width: 992px) {
+  .layout-container {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    position: static;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .weekdays {
+    display: none;
+  }
+  
+  .day {
+    min-height: 60px;
+  }
+}
